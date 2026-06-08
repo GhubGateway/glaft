@@ -1,0 +1,35 @@
+title          : GStatSim
+author         : '(Emma) Mickey MacKie, Michael Field, Lijing Wang, (Zhen) David Yin, Nathan Schoedl, Matthew Hibbs, and Mirko Malicke'
+copyright      : '2023'
+logo           : GatorGlaciologyLogo-01.jpg
+only_build_toc_files: true
+
+html:
+  use_edit_page_button: true
+  use_repository_button: true
+  use_issues_button: true
+  home_page_in_navbar: false
+  baseurl: https://github.com/GatorGlaciology/GStatSim
+
+# bibtex_bibfiles:
+#  - refs.bib
+
+# bibtex_reference_style: author_year
+
+repository:
+  url: https://github.com/GatorGlaciology/GStatSim
+  branch: master
+  path_to_book: jupyter-book
+
+# launch_buttons:
+#   notebook_interface: 'jupyterlab' # The interface interactive links will activate ['classic', 'jupyterlab']
+#   binderhub_url: 'https://mybinder.org'
+#   thebe: true
+  
+# Note: notebooks prebuilt on Ghub have been checked into svn.
+# To build the notebooks during the make install process, see INSTALLATION_NOTES.txt, set execute_notebooks to 'auto'.
+# In this case, each notebook can take up to 20 minutes (1200 seconds) to build.
+execute:
+  execute_notebooks : 'off'
+  timeout           : 1200
+  allow_errors      : false

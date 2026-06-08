@@ -1,0 +1,25 @@
+
+README:
+
+This Jupyter Book comprises notebooks / information from https://github.com/GatorGlaciology/GStatSim and https://gatorglaciology.github.io/gstatsimbook/intro.html (click the download button and select .md).
+
+Modifications: 
+
+For all notebooks in demos, modified to use the Python3 (GSTAT) kernel.
+
+For all notebooks in demos, modified to filter the ".*The 'nopython' keyword argument was not supplied to the 'numba.jit' decorator.*" warning.
+
+demos/7_non-stationary_SGS_example1.ipynb modified to filter the ".*The default value of `n_init` will change from 10 to 'auto' in 1.4.*" warning.
+
+demos/3_Simple_kriging_and_ordinary_kriging.ipynb modified to prevent call to skgstat's Variogram script (cell 13) from killing the notebook.
+(During preprocessing, skgstat's Variogram's distance_matrix function is calling skgstat's MetricSpace's dists function which in turn is calling scipy's cKDTree's sparse_distance_matrix function which in turn is calling scipy's coo function which results in the notebook being killed by the Linux out-of-memory OOM killer (I ASSUME) when the number of data points used to build the cKDTree is equal to 22500 points.) Changed the grid resolution from 1000 to 1300 meters (cell 3).
+
+demos/9_interpolation_with_a_trend.ipynb modified to prevent call to gtatisim's Gridding,grid_data (cell 4) from killing the notebook. Changed the grid resolution from 1000 to 1200 meters (cell 4).
+
+demos/2_Variogram_model.ipynb, demos/4_Sequential_Gaussian_Simulation.ipynb and demos/9_interpolation_with_a_trend.ipynb, modified due to Jupyter Notebook MyST Markdown not currently available on Ghub.
+
+INSTALLATION NOTES:
+
+login to apps
+cd /apps/gstatsim/dev/src
+make install

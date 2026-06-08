@@ -1,0 +1,19 @@
+#!/bin/sh
+
+# Reference: https://help.hubzero.org/documentation/22/tooldevs/invoke:
+# -c: Execute command in background
+# -C: Command to execute for starting the tool
+# -e: Environment variable
+# -t: Tool name
+# -u: Use environment package
+# -r: Rappture version
+# -w: Specify alternative window manager
+
+/usr/bin/invoke_app "$@" -t gstatsim \
+                         -u anaconda-7 \
+                         -u wrwroxy-0.2 \
+                         -r none \
+                         -w headless \
+                         -e PYTHONPATH=@tool \
+                         -C @tool/bin/showbook.sh \
+                         -c "wrwroxy --listenHost 0.0.0.0 --listenPort 8000 --forwardHost 127.0.0.1 --forwardPort 8080 --loglevel WARNING"
