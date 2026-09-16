@@ -6,10 +6,10 @@
 # -e: Environment variable
 # -t: Tool name
 # -u: Use environment package
-# -r: Rappture version
+# -r: Rappute version
 # -w: Specify alternative window manager
 
-/usr/bin/invoke_app "$@" -t gstatsim \
+/usr/bin/invoke_app "$@" -t glaft \
                          -u anaconda-7 \
                          -u wrwroxy-0.2 \
                          -r none \

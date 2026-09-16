@@ -1,14 +1,12 @@
-SHELL=/bin/bash
-
 all:
 
 install:
-	. /etc/environ.sh; use -e -r anaconda-7; source activate GSTAT; cd ..; jupyter-book build --all jupyter_book_contents
+	. /etc/environ.sh; use -e -r anaconda-7; . activate GLAFT; cd ..; export PYTHONPATH=$$PWD; jupyter-book build --all jupyter-book
 
 clean:
 
 distclean: clean
-	. /etc/environ.sh; use -e -r anaconda-7; source activate GSTAT; cd ..; jupyter-book clean jupyter_book_contents
+	cd ..; jupyter-book clean jupyter-book
 
 .PHONY: all install clean distclean
 
